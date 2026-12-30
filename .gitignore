@@ -1,0 +1,17 @@
+node_modules
+dist
+.next
+out
+.env
+.env.local
+.env.*.local
+*.log
+coverage
+.turbo
+.DS_Store
+Thumbs.db
+tmp
+infra/backups
+apps/mobile/build
+apps/mobile/.dart_tool
+apps/mobile/.flutter-plugins*

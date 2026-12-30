@@ -1,0 +1,24 @@
+{
+  "name": "openreview",
+  "private": true,
+  "version": "0.1.0",
+  "description": "OpenReview — location-aware, privacy-first consumer review platform (PRD v0.1)",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "infra:logs": "docker compose -f infra/docker-compose.yml logs -f",
+    "build": "pnpm --filter @openreview/shared build && pnpm --filter @openreview/api build && pnpm --filter @openreview/web build",
+    "build:shared": "pnpm --filter @openreview/shared build",
+    "dev:api": "pnpm --filter @openreview/api dev",
+    "dev:web": "pnpm --filter @openreview/web dev",
+    "db:migrate": "pnpm --filter @openreview/api db:migrate",
+    "db:seed": "pnpm --filter @openreview/api db:seed",
+    "test:api": "pnpm --filter @openreview/api test",
+    "test:e2e": "pnpm --filter @openreview/api test:e2e",
+    "typecheck": "pnpm --filter @openreview/shared typecheck && pnpm --filter @openreview/api typecheck && pnpm --filter @openreview/web typecheck"
+  }
+}

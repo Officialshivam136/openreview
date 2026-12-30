@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import 'leaflet/dist/leaflet.css';
+
+html,
+body {
+  background-color: #faf7f2;
+  color: #1f1b16;
+  overflow-x: hidden;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  border-radius: 0.75rem;
+  z-index: 0;
+}
+
+:focus-visible {
+  outline: 2px solid #b8472a;
+  outline-offset: 2px;
+}

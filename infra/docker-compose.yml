@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: openreview-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-openreview}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openreview_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-openreview}
+    ports:
+      - "5432:5432"
+    volumes:
+      - openreview_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-openreview} -d ${POSTGRES_DB:-openreview}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    container_name: openreview-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - openreview_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # S3-compatible private object storage (SeaweedFS Apache 2.0; swap for AWS S3 / R2 / MinIO in prod)
+  object-storage:
+    image: chrislusf/seaweedfs:latest
+    container_name: openreview-storage
+    restart: unless-stopped
+    command: server -s3 -s3.port=9000 -s3.config=/etc/seaweedfs/s3.json -dir=/data -ip.bind=0.0.0.0 -volume.max=10
+    ports:
+      - "9000:9000"
+    volumes:
+      - openreview_storagedata:/data
+      - ./seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro
+
+volumes:
+  openreview_pgdata:
+  openreview_redisdata:
+  openreview_storagedata:
